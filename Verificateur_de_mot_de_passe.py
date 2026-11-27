@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 import re
 import col
 import colorama
@@ -5,11 +7,32 @@ from colorama import Style
 from rich.console import Console
 import time
 import getpass
+import sys
 
 #Pour eviter la bavure des couleurs apres chaque print()
 colorama.init(autoreset=True)
 
 console = Console()
+
+print(r"""
+            ,A
+          .###
+     .#' .####   .#.
+   r##:  :####   ####.
+  +###;  :####  ######C
+  :####:  #### ,######".#.
+.# :####. :### #####'.#####.
+##: `####. ### ###'.########+.
+#### `####::## ##'.#######+'
+ ####+.`###i## #',####:'
+ `+###MI`##### 'l###:'
+   `+####+`### ;#E'
+      `+###:## #'
+         `:### '
+           '##
+ v1.0       ';      By Horus
+
+""")
 
 while True :
 
@@ -21,7 +44,13 @@ while True :
 	#La capture de l'erreur de sortie d'urgence ^C
 	except KeyboardInterrupt : 	
 		
-		break
+		sys.exit(1)
+		
+	except Exception :
+	
+		print("Desolé, nous avons rencontrer un probléme !")
+		
+		sys.exit(1)
 		
 	else :	
 		
@@ -41,13 +70,13 @@ while True :
 			time.sleep(1.5)
 		
 		'''
-		Si la longueur du mot de passe est superieure à 4
+		Si la longueur du mot de passe est superieure à 8
 		Si ch ne renvoie pas un None pour dire qu'il a trouvé au moins 2 chiffres
 		Si Maj ne renvoie pas un None pour dire qu'il a trouvé au moins une majuscule
 		'''
 		if longueur >= 8 and chiffre and " " not in mot and Maj is not None and symbole :
 			
-			print(f"[{col.GRAS_VERT}✓{col.RESET}]  Votre mot de passe {mot} est correct !")
+			print(f"[{col.GRAS_VERT}✓{col.RESET}]  Votre mot de passe est correct !")
 			
 			break
 			
