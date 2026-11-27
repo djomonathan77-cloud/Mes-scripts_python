@@ -14,8 +14,8 @@ colorama.init(autoreset=True)
 
 console = Console()
 
-print(r"""
-            ,A
+print(rf"""{col.GRAS_VERT}
+            ,#
           .###
      .#' .####   .#.
    r##:  :####   ####.
@@ -27,10 +27,12 @@ print(r"""
  ####+.`###i## #',####:'
  `+###MI`##### 'l###:'
    `+####+`### ;#E'
-      `+###:## #'
+      `+###:## #'          
          `:### '
            '##
- v1.0       ';      By Horus
+            ';      
+{col.RESET}            
+   {col.BLEU}v1.0{col.RESET}                {col.ROUGE}By Horus{col.RESET}
 
 """)
 
