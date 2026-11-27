@@ -2,15 +2,12 @@
 
 import re
 import col
-import colorama
 from colorama import Style 
 from rich.console import Console
 import time
 import getpass
 import sys
 
-#Pour eviter la bavure des couleurs apres chaque print()
-colorama.init(autoreset=True)
 
 console = Console()
 
@@ -50,7 +47,7 @@ while True :
 		
 	except Exception :
 	
-		print("Desolé, nous avons rencontrer un probléme !")
+		print("\nDesolé, nous avons rencontrer un probléme !")
 		
 		sys.exit(1)
 		
