@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-import subprocess 
+#!/usr/bin/env python3 
 import re 
 import time
 import sys
@@ -7,7 +6,7 @@ import os
 from rich.console import Console
 import col
 import argparse
-
+from scapy.all import *
 
 #Veriication des droits d'administation
 if os.getuid() != 0 :
@@ -17,18 +16,10 @@ if os.getuid() != 0 :
 	#Ici on sors proprement du script et envoi un message d'erreur au systeme 
 	sys.exit(1)
 
-#Verification des arguments saisis par l'utilistaeur	
-if len(sys.argv) < 2 :
-
-	print("Veuillez entre une plage reseau a scanner")
-	
-	#Ici on sors proprement du script et envoi un message d'erreur au systeme
-	sys.exit(1)
-
 #Le premier argument saisi par l'utilisateur vaut 'plage_reseau'
-parse = argparse.ArgumentParser(description = "WiScan")
+parse = argparse.ArgumentParser(description = f"WiScan ({col.CYAN}WIFI-SCANNER{col.RESET}) est un scanner reseau permettant de decouvrir les hotes actifs sur un reseau. Actuellement en version {col.GRAS_ROUGE}v1.1{col.RESET},cette verion permet ainsi de decouvrir les IP locales ainsi que les MAC de chaque hôtes actif." , epilog = f"Ex: sudo python3 WiScan -r [{col.GRAS_VIOLET}reseau{col.RESET}]")
 
-parse.add_argument("-r","--reseau",help="Le reseau a scanner pour decouvri les hotes en ligne" , required = True)
+parse.add_argument("-r","--reseau",help="Le reseau a scanner pour decouvrir les hotes actifs" , required = True , type=str)
 
 arguments_utilisateur = parse.parse_args()
 
@@ -51,7 +42,7 @@ banniere = rf"""{col.GRAS_CYAN}
      ░░░   ░░░      ░░░░░  ░░░░░░░░░   ░░░░░░   ░░░░░░░░ ░░░░ ░░░░░ 
 {col.RESET}                                                                 
 {"="*69}               
-      {col.GRAS_VERT}Wifi Scanner v1.0{col.RESET}		              {col.GRAS_ROUGE}By Horus{col.RESET}
+      {col.GRAS_VERT}Wifi Scanner v1.1{col.RESET}		              {col.GRAS_ROUGE}By Horus{col.RESET}
  	                                                                                                                                        
     				"""
 
@@ -61,49 +52,20 @@ print(banniere)
 debut_du_scan = time.perf_counter()
 
 console = Console()
- 
-try :
-	with console.status("[bold white]Scan des appreils actifs...[/]", spinner="line"):
+
+paquet = Ether(dst="ff:ff:ff:ff:ff:ff") / ARP(pdst=plage_reseau)
+
+with console.status("[bold white]Scan des appreils actifs...[/]", spinner="line"):
 	
-		#On lance le scan reseau en arriere plan 	
-		scan_du_reseau = subprocess.Popen(["nmap","-sn",plage_reseau],
-		stdout = subprocess.PIPE , #On capture la sortie standard
-		stderr = subprocess.PIPE , #On capture l'erreur standard
-		text =True )
+	reponse , non = srp(paquet , verbose = 0 ,timeout = 1 , iface = "vboxnet0")
+	
+	for envoi , reception in reponse :
 		
-		#La sortie standart vaut result_p et l'erreur standard vaut result_n 
-		result_p , result_n = scan_du_reseau.communicate()
-	
-except KeyboardInterrupt :
-
-	print("\nScan du reseau interrompu !")
-	
-	#Ici on sors proprement du script et envoi un message d'erreur au systeme		
-	sys.exit(1)
-
-else :		
-	resultat = result_p.splitlines()
-
-	ip = ""
-	mac=""
-	fabricant=""
-	for ligne in resultat :	
-
-		if "Nmap scan report for " in ligne :	
+		IP = reception.psrc
 		
-			mots = ligne.split() 
-			
-			ip = mots[-1].strip("()")
-			
-		if "MAC Address: " in ligne :
-			
-			mots2 = ligne.split()
-			
-			mac = mots2[2]
-			
-			fabricant = " ".join(mots2[3:]).strip("()")
-			
-			print(f"[IP : {ip} | MAC : {mac} | Fabricant : {fabricant} ]")
+		MAC = reception.hwsrc
+		
+		print(f"IP : {IP} | MAC : {MAC}")
 
 #Ici on capture le temps de fin	 de du script
 fin = time.perf_counter()
