@@ -6,6 +6,7 @@ import sys
 import os
 from rich.console import Console
 import col
+import argparse
 
 
 #Veriication des droits d'administation
@@ -25,7 +26,13 @@ if len(sys.argv) < 2 :
 	sys.exit(1)
 
 #Le premier argument saisi par l'utilisateur vaut 'plage_reseau'
-plage_reseau = sys.argv[1]
+parse = argparse.ArgumentParser(description = "WiScan")
+
+parse.add_argument("-r","--reseau",help="Le reseau a scanner pour decouvri les hotes en ligne" , required = True)
+
+arguments_utilisateur = parse.parse_args()
+
+plage_reseau = arguments_utilisateur.reseau
 
 if re.search(r'\b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)/[0-9]{2}\b',plage_reseau) is None :
 	
