@@ -17,7 +17,7 @@ if os.getuid() != 0 :
 	sys.exit(1)
 
 #Le premier argument saisi par l'utilisateur vaut 'plage_reseau'
-parse = argparse.ArgumentParser(description = f"WiScan ({col.CYAN}WIFI-SCANNER{col.RESET}) est un scanner reseau permettant de decouvrir les hotes actifs sur un reseau. Actuellement en version {col.GRAS_ROUGE}v1.1{col.RESET},cette verion permet ainsi de decouvrir les IP locales ainsi que les MAC de chaque hôtes actif." , epilog = f"Ex: sudo python3 WiScan -r [{col.GRAS_VIOLET}reseau{col.RESET}]")
+parse = argparse.ArgumentParser(description = f"WiScan ({col.CYAN}WIFI-SCANNER{col.RESET}) est un scanner reseau permettant de decouvrir les hotes actifs sur un reseau. Actuellement en version {col.GRAS_ROUGE}v1.1{col.RESET},cette verion permet ainsi de decouvrir les IP locales ainsi que les MAC de chaque hôtes actif." , epilog = f"Ex: sudo python3 WiScan -r [{col.GRAS_VIOLET}reseau{col.RESET}] {col.GRAS_ROUGE}/{col.RESET} sudo ./WiScan.py -r [{col.GRAS_VIOLET}resseau{col.RESET}]")
 
 parse.add_argument("-r","--reseau",help="Le reseau a scanner pour decouvrir les hotes actifs" , required = True , type=str)
 
