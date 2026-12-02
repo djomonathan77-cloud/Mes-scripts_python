@@ -1,5 +1,5 @@
 #!/usr/bin/env python3 
-import re 
+
 import time
 import sys
 import os
@@ -7,6 +7,8 @@ from rich.console import Console
 import col
 import argparse
 from scapy.all import *
+import ipaddress
+
 
 #Veriication des droits d'administation
 if os.getuid() != 0 :
@@ -25,10 +27,14 @@ arguments_utilisateur = parse.parse_args()
 
 plage_reseau = arguments_utilisateur.reseau
 
-if re.search(r'\b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)/[0-9]{2}\b',plage_reseau) is None :
-	
-	print("Veuillez entrer une plage conforme")
-	
+try :
+
+	ipaddress.ip_network(plage_reseau , strict = False)
+
+except ValueError:
+
+	print(f"Veuillez entrer une plage de reseau valide !")
+		
 	sys.exit(1)
 	
 banniere = rf"""{col.GRAS_CYAN}
