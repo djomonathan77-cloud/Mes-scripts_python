@@ -39,7 +39,7 @@ face = arguments_utilisateur.inter
 #Je verifie qu'il s'agisse bien d'un format valide d'addresse reseau
 try :
 
-	ipaddress.ip_network(plage_reseau , strict = False)
+	ipaddress.IPv4Address(plage_reseau , strict = False)
 
 except ValueError:
 
