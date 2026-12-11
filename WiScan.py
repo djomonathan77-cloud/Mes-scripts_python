@@ -8,14 +8,16 @@ import col
 import argparse
 from scapy.all import *
 import ipaddress
+import sys
 
-
-#On verifie que l'utilisateur l'execute en tant que root
-if os.getuid() != 0 :
-
-	print("Vous devez être administrateur")
+if "linux" in sys.platform() :
 	
-	sys.exit(1)
+	#On verifie que l'utilisateur l'execute en tant que root
+	if os.getuid() != 0 :
+	
+		print("Vous devez être administrateur")
+		
+		sys.exit(1)
 
 parse = argparse.ArgumentParser(description = f"WiScan ({col.CYAN}WIFI-SCANNER{col.RESET}) est un scanner reseau permettant de decouvrir les hotes actifs sur un reseau. Actuellement en version {col.GRAS_ROUGE}v1.3{col.RESET},cette verion permet ainsi de decouvrir les IP locales ainsi que les MAC de chaque hôtes actifs." , epilog = f"Ex: {col.RESET} sudo ./WiScan.py -r [{col.GRAS_VIOLET}resseau{col.RESET}] -i [{col.GRAS_CYAN}interface_reseau{col.RESET}]")
 
