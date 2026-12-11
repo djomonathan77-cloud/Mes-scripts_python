@@ -298,7 +298,7 @@ def scanner_de_ports(nombre_ports: int, ouvriers: int = 25) -> str|None:
 
         if not isinstance(ouvriers , int):
 
-                raise("Le nombre d'ouvriers doit être un nombre !")
+                raise TypeError("Le nombre d'ouvriers doit être un nombre !")
                 
         ports = range(1,nombre_ports+1)
 
@@ -452,4 +452,5 @@ if __name__ == "__main__":
 
 	ouvriers = argmunents_utilisateur.thread
 
-	scanner_de_ports(int(nombre_ports))
+	scanner_de_ports(int(nombre_ports))
+
